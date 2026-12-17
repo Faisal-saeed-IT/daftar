@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "daftar-concept",
+  "compatibility_date": "2026-12-01",
+  "main": "worker/index.ts",
+  // لتفعيل المزامنة: npx wrangler kv namespace create LEDGERS
+  // ثم أزل التعليق عن السطر التالي وضع فيه المعرّف
+  // "kv_namespaces": [{ "binding": "LEDGERS", "id": "ضع-المعرف-هنا" }],
+  "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
