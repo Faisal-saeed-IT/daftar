@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "daftar-concept",
+  "name": "daftar",
   "compatibility_date": "2026-12-01",
   "main": "worker/index.ts",
   // لتفعيل المزامنة: npx wrangler kv namespace create LEDGERS
