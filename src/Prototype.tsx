@@ -22,7 +22,9 @@ export default function Prototype() {
   const [editE, setEditE] = useState<{ id: string; amount: string; item: string; sign: number } | null>(null)
   const [joinCode, setJoinCode] = useState<string | null>(null)
   const { canInstall, installed, install } = useInstall()
-  const [screen, setScreen] = useState<Screen>('home')
+  // اختصارات أيقونة التطبيق تفتح الشاشة المطلوبة
+  const go = new URLSearchParams(window.location.search).get('go')
+  const [screen, setScreen] = useState<Screen>(go === 'add' || go === 'reports' ? go : 'home')
   const [filter, setFilter] = useState<'all' | 'late'>('all')
   const [selectedId, setSelectedId] = useState('')
   const [mode, setMode] = useState<Mode>('debt')
